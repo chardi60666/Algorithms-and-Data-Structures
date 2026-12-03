@@ -69,7 +69,8 @@ int run_multistack() {
 }
 
 int main() {
-  std::cout << "1 - brackets\n2 - stack\n3 - queue\n4 - list\n5 - multistack\n6 - doubly linked list\n";
+  std::cout << "1 - brackets\n2 - stack\n3 - queue\n4 - list\n"
+               "5 - multistack\n6 - doubly linked list\n";
   std::cout << "Choose a task: ";
   int choice;
   if (!(std::cin >> choice) || choice < 1 || choice > 6) {
