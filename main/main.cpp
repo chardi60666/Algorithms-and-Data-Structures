@@ -3,19 +3,81 @@
 #include <iostream>
 #include <limits>
 #include <string>
+#include <exception>
 
 #include "lib_list/list.h"
+#include "lib_multistack/multistack.h"
 #include "lib_structures/brackets.h"
 #include "lib_structures/queue.h"
 #include "lib_structures/stack.h"
 
+int run_multistack() {
+  std::cout << "Enter stack count and total capacity (1..10000): ";
+  int count, capacity;
+  if (!(std::cin >> count >> capacity) || count < 1 || capacity < count ||
+      capacity > 10000) {
+    std::cerr << "Invalid count or capacity\n";
+    return 1;
+  }
+  MultiStack<int> stacks(count, capacity);
+  while (true) {
+    std::cout << "1 - push, 2 - pop, 3 - top, 4 - state, 0 - exit: ";
+    int command;
+    if (!(std::cin >> command)) {
+      return 1;
+    }
+    if (command == 0) {
+      return 0;
+    }
+    if (command < 1 || command > 4) {
+      std::cout << "Invalid command\n";
+      continue;
+    }
+    try {
+      if (command != 4) {
+        std::cout << "Stack index (from 0): ";
+        int index;
+        if (!(std::cin >> index)) {
+          return 1;
+        }
+        if (command == 1) {
+          std::cout << "Value: ";
+          int value;
+          if (!(std::cin >> value)) {
+            return 1;
+          }
+          stacks.push(index, value);
+        } else if (command == 2) {
+          stacks.pop(index);
+        } else {
+          std::cout << "Top: " << stacks.top(index) << '\n';
+        }
+      }
+      for (int i = 0; i < count; ++i) {
+        std::cout << "Stack " << i << ": size=" << stacks.size(i)
+                  << ", capacity=" << stacks.capacity(i);
+        if (!stacks.empty(i)) {
+          std::cout << ", top=" << stacks.top(i);
+        }
+        std::cout << '\n';
+      }
+    } catch (const std::exception& error) {
+      std::cout << error.what() << '\n';
+    }
+  }
+}
+
 int main() {
-  std::cout << "1 - brackets\n2 - stack\n3 - queue\n4 - list\n";
+  std::cout << "1 - brackets\n2 - stack\n3 - queue\n4 - list\n5 - multistack\n";
   std::cout << "Choose a task: ";
   int choice;
-  if (!(std::cin >> choice) || choice < 1 || choice > 4) {
+  if (!(std::cin >> choice) || choice < 1 || choice > 5) {
     std::cerr << "Invalid choice\n";
     return 1;
+  }
+
+  if (choice == 5) {
+    return run_multistack();
   }
 
   if (choice == 1) {

@@ -22,7 +22,7 @@ add_library(MultiStack STATIC lib_multistack/multistack.cpp
 target_include_directories(MultiStack PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 add_executable(DS_APP main/main.cpp)
-target_link_libraries(DS_APP PRIVATE Algorithms List)
+target_link_libraries(DS_APP PRIVATE Algorithms List MultiStack)
 set_target_properties(DS_APP PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/main"
 )
