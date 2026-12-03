@@ -29,6 +29,23 @@ add_library(Queue STATIC lib_structures/queue.cpp lib_structures/queue.h)
 target_link_libraries(Queue PUBLIC List)
 target_link_libraries(Algorithms PUBLIC Stack Queue)
 
+add_library(Expression STATIC
+    lib_expression/lexem.h
+    lib_expression/parser.h
+    lib_expression/parser.cpp
+    lib_expression/math_functions.h
+    lib_expression/math_functions.cpp
+    lib_expression/expression.h
+    lib_expression/expression.cpp
+)
+target_link_libraries(Expression PUBLIC List Stack)
+
+add_executable(Calculator main/calculator.cpp)
+target_link_libraries(Calculator PRIVATE Expression)
+set_target_properties(Calculator PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/main"
+)
+
 add_executable(DS_APP main/main.cpp)
 target_link_libraries(DS_APP PRIVATE Algorithms List MultiStack DLinkedList)
 set_target_properties(DS_APP PROPERTIES
@@ -43,8 +60,17 @@ if(BTEST)
     add_subdirectory(third_party/gtest EXCLUDE_FROM_ALL)
     enable_testing()
 
-    add_executable(DS_TESTS tests/test_easy_example.cpp tests/test_structures.cpp tests/test_list.cpp tests/test_multistack.cpp tests/test_dlinkedlist.cpp)
-    target_link_libraries(DS_TESTS PRIVATE Algorithms List MultiStack DLinkedList gtest_main)
+    add_executable(DS_TESTS
+        tests/test_easy_example.cpp
+        tests/test_structures.cpp
+        tests/test_list.cpp
+        tests/test_multistack.cpp
+        tests/test_dlinkedlist.cpp
+        tests/test_calculator.cpp
+    )
+    target_link_libraries(DS_TESTS PRIVATE
+        Algorithms List MultiStack DLinkedList Expression gtest_main
+    )
     set_target_properties(DS_TESTS PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/tests"
     )
