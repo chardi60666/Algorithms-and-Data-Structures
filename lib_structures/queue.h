@@ -4,8 +4,8 @@
 #define LIB_STRUCTURES_QUEUE_H_
 
 #include <cstddef>
-#include <deque>
 #include <stdexcept>
+#include <vector>
 
 template <class T>
 class Queue {
@@ -26,11 +26,11 @@ class Queue {
     if (empty()) {
       throw std::out_of_range("Queue is empty");
     }
-    items_.pop_front();
+    items_.erase(items_.begin());
   }
 
  private:
-  std::deque<T> items_;
+  std::vector<T> items_;
 };
 
 #endif  // LIB_STRUCTURES_QUEUE_H_
