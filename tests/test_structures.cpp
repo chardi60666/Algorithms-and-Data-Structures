@@ -3,6 +3,8 @@
 #include <gtest/gtest.h>
 
 #include <stdexcept>
+#include <string>
+#include <utility>
 
 #include "lib_structures/brackets.h"
 #include "lib_structures/queue.h"
@@ -58,4 +60,180 @@ TEST(BracketsTest, RejectsInvalidOrderAndMissingPairs) {
   EXPECT_FALSE(has_balanced_brackets("([)]"));
   EXPECT_FALSE(has_balanced_brackets("]"));
   EXPECT_FALSE(has_balanced_brackets("{"));
+}
+
+TEST(StackTest, SingleElementCanBeReadRepeatedly) {
+  Stack<int> values;
+  values.push(42);
+  const Stack<int>& view = values;
+  EXPECT_EQ(view.top(), 42);
+  EXPECT_EQ(view.top(), 42);
+  EXPECT_EQ(view.size(), 1u);
+  EXPECT_FALSE(view.empty());
+  values.pop();
+  EXPECT_EQ(values.size(), 0u);
+  EXPECT_THROW(values.top(), std::out_of_range);
+  EXPECT_THROW(values.pop(), std::out_of_range);
+}
+
+TEST(StackTest, ReusesStorageAfterBecomingEmpty) {
+  Stack<int> values;
+  for (int i = 0; i < 100; ++i) {
+    values.push(i);
+    EXPECT_EQ(values.top(), i);
+    EXPECT_EQ(values.size(), 1u);
+    values.pop();
+    EXPECT_TRUE(values.empty());
+  }
+}
+
+TEST(StackTest, PreservesOrderForManyElements) {
+  Stack<int> values;
+  for (int i = 0; i < 1000; ++i) {
+    values.push(i);
+  }
+  for (int i = 0; i < 1000; ++i) {
+    EXPECT_EQ(values.top(), 999 - i);
+    EXPECT_EQ(values.size(), static_cast<std::size_t>(1000 - i));
+    values.pop();
+  }
+  EXPECT_TRUE(values.empty());
+}
+
+TEST(StackTest, CopiesAndAssignmentsAreIndependent) {
+  Stack<int> original;
+  original.push(10);
+  original.push(20);
+  Stack<int> duplicate(original);
+  Stack<int> assigned;
+  assigned.push(99);
+  assigned = original;
+  original.pop();
+  EXPECT_EQ(duplicate.size(), 2u);
+  EXPECT_EQ(assigned.size(), 2u);
+  EXPECT_EQ(duplicate.top(), 20);
+  assigned.pop();
+  EXPECT_EQ(duplicate.size(), 2u);
+  EXPECT_EQ(assigned.size(), 1u);
+  Stack<int> empty;
+  assigned = empty;
+  EXPECT_TRUE(assigned.empty());
+}
+
+TEST(StackTest, MovesPreserveOrderAndAllowSourceReuse) {
+  Stack<int> original;
+  original.push(10);
+  original.push(20);
+  Stack<int> moved(std::move(original));
+  EXPECT_TRUE(original.empty());
+  original.push(30);
+  EXPECT_EQ(original.top(), 30);
+  Stack<int> assigned;
+  assigned.push(99);
+  assigned = std::move(moved);
+  EXPECT_TRUE(moved.empty());
+  EXPECT_EQ(assigned.top(), 20);
+  assigned.pop();
+  EXPECT_EQ(assigned.top(), 10);
+}
+
+TEST(StackTest, SupportsStringsAndMixedOperations) {
+  Stack<std::string> values;
+  values.push("first");
+  values.push("second");
+  values.pop();
+  values.push("third");
+  EXPECT_EQ(values.top(), "third");
+  values.pop();
+  EXPECT_EQ(values.top(), "first");
+  values.pop();
+  EXPECT_TRUE(values.empty());
+}
+
+TEST(QueueTest, SingleElementCanBeReadRepeatedly) {
+  Queue<int> values;
+  values.push(42);
+  const Queue<int>& view = values;
+  EXPECT_EQ(view.front(), 42);
+  EXPECT_EQ(view.front(), 42);
+  EXPECT_EQ(view.size(), 1u);
+  EXPECT_FALSE(view.empty());
+  values.pop();
+  EXPECT_EQ(values.size(), 0u);
+  EXPECT_THROW(values.front(), std::out_of_range);
+  EXPECT_THROW(values.pop(), std::out_of_range);
+}
+
+TEST(QueueTest, ReusesStorageAfterBecomingEmpty) {
+  Queue<int> values;
+  for (int i = 0; i < 100; ++i) {
+    values.push(i);
+    EXPECT_EQ(values.front(), i);
+    EXPECT_EQ(values.size(), 1u);
+    values.pop();
+    EXPECT_TRUE(values.empty());
+  }
+}
+
+TEST(QueueTest, PreservesOrderForManyElements) {
+  Queue<int> values;
+  for (int i = 0; i < 1000; ++i) {
+    values.push(i);
+  }
+  for (int i = 0; i < 1000; ++i) {
+    EXPECT_EQ(values.front(), i);
+    EXPECT_EQ(values.size(), static_cast<std::size_t>(1000 - i));
+    values.pop();
+  }
+  EXPECT_TRUE(values.empty());
+}
+
+TEST(QueueTest, CopiesAndAssignmentsAreIndependent) {
+  Queue<int> original;
+  original.push(10);
+  original.push(20);
+  Queue<int> duplicate(original);
+  Queue<int> assigned;
+  assigned.push(99);
+  assigned = original;
+  original.pop();
+  EXPECT_EQ(duplicate.size(), 2u);
+  EXPECT_EQ(assigned.size(), 2u);
+  EXPECT_EQ(duplicate.front(), 10);
+  assigned.pop();
+  EXPECT_EQ(duplicate.size(), 2u);
+  EXPECT_EQ(assigned.size(), 1u);
+  Queue<int> empty;
+  assigned = empty;
+  EXPECT_TRUE(assigned.empty());
+}
+
+TEST(QueueTest, MovesPreserveOrderAndAllowSourceReuse) {
+  Queue<int> original;
+  original.push(10);
+  original.push(20);
+  Queue<int> moved(std::move(original));
+  EXPECT_TRUE(original.empty());
+  original.push(30);
+  EXPECT_EQ(original.front(), 30);
+  Queue<int> assigned;
+  assigned.push(99);
+  assigned = std::move(moved);
+  EXPECT_TRUE(moved.empty());
+  EXPECT_EQ(assigned.front(), 10);
+  assigned.pop();
+  EXPECT_EQ(assigned.front(), 20);
+}
+
+TEST(QueueTest, SupportsStringsAndMixedOperations) {
+  Queue<std::string> values;
+  values.push("first");
+  values.push("second");
+  values.pop();
+  values.push("third");
+  EXPECT_EQ(values.front(), "second");
+  values.pop();
+  EXPECT_EQ(values.front(), "third");
+  values.pop();
+  EXPECT_TRUE(values.empty());
 }
