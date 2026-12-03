@@ -19,7 +19,7 @@ class DLinkedList {
  public:
   class Iterator {
    public:
-    Iterator(DNode<T>* node = nullptr, DNode<T>* tail = nullptr)
+    explicit Iterator(DNode<T>* node = nullptr, DNode<T>* tail = nullptr)
         : node_(node), tail_(tail) {}
     T& operator*() const {
       if (!node_) {
