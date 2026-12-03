@@ -6,6 +6,7 @@
 #include <exception>
 
 #include "lib_list/list.h"
+#include "lib_dlinkedlist/dlinkedlist.h"
 #include "lib_multistack/multistack.h"
 #include "lib_structures/brackets.h"
 #include "lib_structures/queue.h"
@@ -68,10 +69,10 @@ int run_multistack() {
 }
 
 int main() {
-  std::cout << "1 - brackets\n2 - stack\n3 - queue\n4 - list\n5 - multistack\n";
+  std::cout << "1 - brackets\n2 - stack\n3 - queue\n4 - list\n5 - multistack\n6 - doubly linked list\n";
   std::cout << "Choose a task: ";
   int choice;
-  if (!(std::cin >> choice) || choice < 1 || choice > 5) {
+  if (!(std::cin >> choice) || choice < 1 || choice > 6) {
     std::cerr << "Invalid choice\n";
     return 1;
   }
@@ -103,6 +104,7 @@ int main() {
   Stack<int> stack;
   Queue<int> queue;
   List<int> list;
+  DLinkedList<int> double_list;
   std::cout << "Enter " << count << " integers: ";
   for (int i = 0; i < count; ++i) {
     int value;
@@ -114,11 +116,25 @@ int main() {
       stack.push(value);
     } else if (choice == 3) {
       queue.push(value);
-    } else {
+    } else if (choice == 4) {
       list.push_back(value);
+    } else {
+      double_list.push_back(value);
     }
   }
 
+  if (choice == 6) {
+    std::cout << "Forward:";
+    for (auto it = double_list.begin(); it != double_list.end(); ++it) {
+      std::cout << ' ' << *it;
+    }
+    std::cout << "\nBackward:";
+    for (auto it = double_list.end(); it != double_list.begin();) {
+      std::cout << ' ' << *(--it);
+    }
+    std::cout << '\n';
+    return 0;
+  }
   std::cout << "Removal order:";
   while (!stack.empty()) {
     std::cout << ' ' << stack.top();

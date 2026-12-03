@@ -5,7 +5,7 @@
 
 #include <cstddef>
 #include <stdexcept>
-#include <vector>
+#include "lib_list/list.h"
 
 template <class T>
 class Queue {
@@ -26,11 +26,11 @@ class Queue {
     if (empty()) {
       throw std::out_of_range("Queue is empty");
     }
-    items_.erase(items_.begin());
+    items_.pop_front();
   }
 
  private:
-  std::vector<T> items_;
+  List<T> items_;
 };
 
 #endif  // LIB_STRUCTURES_QUEUE_H_

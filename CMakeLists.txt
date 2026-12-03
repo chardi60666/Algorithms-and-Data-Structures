@@ -9,8 +9,6 @@ add_library(Algorithms STATIC
     lib_easy_example/easy_example.h
     lib_structures/brackets.cpp
     lib_structures/brackets.h
-    lib_structures/queue.h
-    lib_structures/stack.h
 )
 target_include_directories(Algorithms PUBLIC lib_easy_example ${CMAKE_CURRENT_SOURCE_DIR})
 
@@ -25,8 +23,14 @@ add_library(DLinkedList STATIC lib_dlinkedlist/dlinkedlist.cpp
     lib_dlinkedlist/dlinkedlist.h)
 target_include_directories(DLinkedList PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
+add_library(Stack STATIC lib_structures/stack.cpp lib_structures/stack.h)
+target_link_libraries(Stack PUBLIC List)
+add_library(Queue STATIC lib_structures/queue.cpp lib_structures/queue.h)
+target_link_libraries(Queue PUBLIC List)
+target_link_libraries(Algorithms PUBLIC Stack Queue)
+
 add_executable(DS_APP main/main.cpp)
-target_link_libraries(DS_APP PRIVATE Algorithms List MultiStack)
+target_link_libraries(DS_APP PRIVATE Algorithms List MultiStack DLinkedList)
 set_target_properties(DS_APP PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/main"
 )
