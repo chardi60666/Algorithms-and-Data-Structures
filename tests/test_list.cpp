@@ -78,3 +78,26 @@ TEST(ListTest, MoveLeavesSourceEmpty) {
   EXPECT_EQ(assigned.front(), 1);
   EXPECT_EQ(assigned.back(), 2);
 }
+
+TEST(ListTest, IteratorChangesElementsAndSupportsAllOperations) {
+  List<int> list;
+  EXPECT_EQ(list.begin(), list.end());
+  list.push_back(10);
+  list.push_back(20);
+  list.push_back(30);
+  auto it = list.begin();
+  *it = 11;
+  EXPECT_EQ(list.front(), 11);
+  auto assigned = list.end();
+  assigned = it;
+  EXPECT_EQ(assigned, it);
+  EXPECT_NE(it, list.end());
+  EXPECT_EQ(*(it++), 11);
+  EXPECT_EQ(*it, 20);
+  EXPECT_EQ(*(++it), 30);
+  EXPECT_EQ(*(list.begin() + 2), 30);
+  assigned += 3;
+  EXPECT_EQ(assigned, list.end());
+  EXPECT_THROW(*assigned, std::out_of_range);
+  EXPECT_THROW(++assigned, std::out_of_range);
+}

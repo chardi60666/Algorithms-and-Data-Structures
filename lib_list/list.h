@@ -16,6 +16,50 @@ struct TNode {
 template <class T>
 class List {
  public:
+  class Iterator {
+   public:
+    explicit Iterator(TNode<T>* node = nullptr) : node_(node) {}
+    T& operator*() const {
+      if (!node_) {
+        throw std::out_of_range("Cannot dereference end");
+      }
+      return node_->data;
+    }
+    bool operator==(const Iterator& other) const {
+      return node_ == other.node_;
+    }
+    bool operator!=(const Iterator& other) const { return !(*this == other); }
+    Iterator& operator++() {
+      if (!node_) {
+        throw std::out_of_range("Cannot increment end");
+      }
+      node_ = node_->next;
+      return *this;
+    }
+    Iterator operator++(int) {
+      Iterator old = *this;
+      ++*this;
+      return old;
+    }
+    Iterator& operator+=(std::size_t count) {
+      while (count--) {
+        ++*this;
+      }
+      return *this;
+    }
+    Iterator operator+(std::size_t count) const {
+      Iterator result = *this;
+      result += count;
+      return result;
+    }
+
+   private:
+    TNode<T>* node_;
+  };
+
+  Iterator begin() { return Iterator(_head); }
+  Iterator end() { return Iterator(); }
+
   List() = default;
 
   List(const List& other) {
