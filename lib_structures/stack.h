@@ -1,4 +1,4 @@
-// Copyright 2026 ADS student project
+// Copyright 2026 chardi
 
 #ifndef LIB_STRUCTURES_STACK_H_
 #define LIB_STRUCTURES_STACK_H_

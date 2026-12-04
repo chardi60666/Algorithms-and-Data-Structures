@@ -1,4 +1,4 @@
-// Copyright 2026 ADS student project
+// Copyright 2026 chardi
 
 #ifndef LIB_DLINKEDLIST_DLINKEDLIST_H_
 #define LIB_DLINKEDLIST_DLINKEDLIST_H_

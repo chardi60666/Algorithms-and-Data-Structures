@@ -1,4 +1,4 @@
-// Copyright 2026 ADS student project
+// Copyright 2026 chardi
 
 #ifndef LIB_EXPRESSION_MATH_FUNCTIONS_H_
 #define LIB_EXPRESSION_MATH_FUNCTIONS_H_

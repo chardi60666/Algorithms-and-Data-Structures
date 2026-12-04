@@ -1,3 +1,3 @@
-// Copyright 2026 ADS student project
+// Copyright 2026 chardi
 
 #include "lib_structures/stack.h"
