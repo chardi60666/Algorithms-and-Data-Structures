@@ -18,6 +18,6 @@ FetchContent_Declare(googletest
   DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
 FetchContent_MakeAvailable(googletest)
 enable_testing()
-add_executable(DS_TESTS tests/test_adapters.cpp)
+add_executable(DS_TESTS tests/test_adapters.cpp tests/test_dlinkedlist.cpp)
 target_link_libraries(DS_TESTS PRIVATE DStack DQueue GTest::gtest_main)
 add_test(NAME DS_TESTS COMMAND DS_TESTS)
