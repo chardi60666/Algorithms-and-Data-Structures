@@ -1,39 +1,23 @@
-cmake_minimum_required(VERSION 3.14)
-project(DataStructure LANGUAGES CXX)
-
+cmake_minimum_required(VERSION 3.20)
+project(DLinkedAdapters LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-add_library(Algorithms STATIC
-    lib_easy_example/easy_example.cpp
-    lib_easy_example/easy_example.h
-    lib_structures/brackets.cpp
-    lib_structures/brackets.h
-    lib_structures/queue.h
-    lib_structures/stack.h
-)
-target_include_directories(Algorithms PUBLIC lib_easy_example ${CMAKE_CURRENT_SOURCE_DIR})
-
+add_library(DLinkedList STATIC lib_dlinkedlist/dlinkedlist.cpp)
+target_include_directories(DLinkedList PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+add_library(DStack STATIC lib_adapters/dstack.cpp)
+target_link_libraries(DStack PUBLIC DLinkedList)
+add_library(DQueue STATIC lib_adapters/dqueue.cpp)
+target_link_libraries(DQueue PUBLIC DLinkedList)
 add_executable(DS_APP main/main.cpp)
-target_link_libraries(DS_APP PRIVATE Algorithms)
-set_target_properties(DS_APP PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/main"
-)
-
-option(BTEST "Build tests" ON)
-if(BTEST)
-    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-    set(BUILD_GMOCK OFF)
-    set(INSTALL_GTEST OFF)
-    set(BUILD_GMOCK OFF)
-    set(INSTALL_GTEST OFF)
-    add_subdirectory(third_party/gtest EXCLUDE_FROM_ALL)
-    enable_testing()
-
-    add_executable(DS_TESTS tests/test_easy_example.cpp tests/test_structures.cpp)
-    target_link_libraries(DS_TESTS PRIVATE Algorithms gtest_main)
-    set_target_properties(DS_TESTS PROPERTIES
-        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/tests"
-    )
-    add_test(NAME DS_TESTS COMMAND DS_TESTS)
-endif()
+target_link_libraries(DS_APP PRIVATE DStack DQueue)
+include(FetchContent)
+set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
+set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(googletest
+  URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+FetchContent_MakeAvailable(googletest)
+enable_testing()
+add_executable(DS_TESTS tests/test_adapters.cpp)
+target_link_libraries(DS_TESTS PRIVATE DStack DQueue GTest::gtest_main)
+add_test(NAME DS_TESTS COMMAND DS_TESTS)

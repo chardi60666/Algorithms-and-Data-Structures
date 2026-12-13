@@ -1,35 +1,16 @@
-// Copyright 2026 ADS student project
+// Copyright 2026 chardi
 
 #include <iostream>
-#include <limits>
-#include <string>
-
-#include "lib_structures/brackets.h"
-#include "lib_structures/queue.h"
-#include "lib_structures/stack.h"
+#include "lib_adapters/dstack.h"
+#include "lib_adapters/dqueue.h"
 
 int main() {
-  std::cout << "1 - brackets\n2 - stack\n3 - queue\n";
-  std::cout << "Choose a task: ";
+  std::cout << "1 - stack on DLinkedList\n2 - queue on DLinkedList\n";
   int choice;
-  if (!(std::cin >> choice) || choice < 1 || choice > 3) {
+  if (!(std::cin >> choice) || choice < 1 || choice > 2) {
     std::cerr << "Invalid choice\n";
     return 1;
   }
-
-  if (choice == 1) {
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-    std::cout << "Enter a bracket sequence: ";
-    std::string text;
-    if (!std::getline(std::cin, text)) {
-      std::cerr << "Input error\n";
-      return 1;
-    }
-    std::cout << (has_balanced_brackets(text) ? "Correct" : "Incorrect")
-              << '\n';
-    return 0;
-  }
-
   std::cout << "Enter element count (0..10000): ";
   int count;
   if (!(std::cin >> count) || count < 0 || count > 10000) {
@@ -37,8 +18,8 @@ int main() {
     return 1;
   }
 
-  Stack<int> stack;
-  Queue<int> queue;
+  DStack<int> stack;
+  DQueue<int> queue;
   std::cout << "Enter " << count << " integers: ";
   for (int i = 0; i < count; ++i) {
     int value;
@@ -46,9 +27,9 @@ int main() {
       std::cerr << "Invalid integer\n";
       return 1;
     }
-    if (choice == 2) {
+    if (choice == 1) {
       stack.push(value);
-    } else if (choice == 3) {
+    } else if (choice == 2) {
       queue.push(value);
     }
   }
