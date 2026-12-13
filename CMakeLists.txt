@@ -9,10 +9,14 @@ add_library(Algorithms STATIC
     lib_easy_example/easy_example.h
     lib_structures/brackets.cpp
     lib_structures/brackets.h
-    lib_structures/queue.h
-    lib_structures/stack.h
 )
 target_include_directories(Algorithms PUBLIC lib_easy_example ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_library(Stack STATIC lib_structures/stack.cpp)
+target_include_directories(Stack PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+add_library(Queue STATIC lib_structures/queue.cpp)
+target_include_directories(Queue PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(Algorithms PUBLIC Stack Queue)
 
 add_executable(DS_APP main/main.cpp)
 target_link_libraries(DS_APP PRIVATE Algorithms)
@@ -23,8 +27,6 @@ set_target_properties(DS_APP PROPERTIES
 option(BTEST "Build tests" ON)
 if(BTEST)
     set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-    set(BUILD_GMOCK OFF)
-    set(INSTALL_GTEST OFF)
     set(BUILD_GMOCK OFF)
     set(INSTALL_GTEST OFF)
     add_subdirectory(third_party/gtest EXCLUDE_FROM_ALL)
