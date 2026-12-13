@@ -237,3 +237,38 @@ TEST(QueueTest, SupportsStringsAndMixedOperations) {
   values.pop();
   EXPECT_TRUE(values.empty());
 }
+
+TEST(StackTest, SelfAssignmentAndEmptyMoveAreSafe) {
+  Stack<int> values;
+  Stack<int> moved(std::move(values));
+  EXPECT_TRUE(moved.empty());
+  values.push(10);
+  auto* alias = &values;
+  values = *alias;
+  values = std::move(*alias);
+  EXPECT_EQ(values.top(), 10);
+  values = moved;
+  EXPECT_TRUE(values.empty());
+  moved.push(20);
+  values = std::move(moved);
+  EXPECT_EQ(values.top(), 20);
+  moved.push(30);
+  EXPECT_EQ(moved.top(), 30);
+}
+TEST(QueueTest, SelfAssignmentAndEmptyMoveAreSafe) {
+  Queue<int> values;
+  Queue<int> moved(std::move(values));
+  EXPECT_TRUE(moved.empty());
+  values.push(10);
+  auto* alias = &values;
+  values = *alias;
+  values = std::move(*alias);
+  EXPECT_EQ(values.front(), 10);
+  values = moved;
+  EXPECT_TRUE(values.empty());
+  moved.push(20);
+  values = std::move(moved);
+  EXPECT_EQ(values.front(), 20);
+  moved.push(30);
+  EXPECT_EQ(moved.front(), 30);
+}
