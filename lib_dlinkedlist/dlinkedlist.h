@@ -22,7 +22,7 @@ class DLinkedList {
     explicit Iterator(DNode<T>* node = nullptr, DNode<T>* tail = nullptr)
         : node_(node), tail_(tail) {}
     T& operator*() const {
-      if (!node_) {
+      if (node_ == nullptr) {
         throw std::out_of_range("Cannot dereference end");
       }
       return node_->data;
@@ -30,9 +30,11 @@ class DLinkedList {
     bool operator==(const Iterator& other) const {
       return node_ == other.node_;
     }
-    bool operator!=(const Iterator& other) const { return !(*this == other); }
+    bool operator!=(const Iterator& other) const {
+      return node_ != other.node_;
+    }
     Iterator& operator++() {
-      if (!node_) {
+      if (node_ == nullptr) {
         throw std::out_of_range("Cannot increment end");
       }
       node_ = node_->next;
@@ -40,12 +42,13 @@ class DLinkedList {
     }
     Iterator operator++(int) {
       Iterator old = *this;
-      ++*this;
+      ++(*this);
       return old;
     }
     Iterator& operator+=(std::size_t count) {
-      while (count--) {
-        ++*this;
+      while (count > 0) {
+        ++(*this);
+        count = count - 1;
       }
       return *this;
     }
@@ -56,8 +59,13 @@ class DLinkedList {
     }
 
     Iterator& operator--() {
-      DNode<T>* previous = node_ ? node_->prev : tail_;
-      if (!previous) {
+      DNode<T>* previous = nullptr;
+      if (node_ != nullptr) {
+        previous = node_->prev;
+      } else {
+        previous = tail_;
+      }
+      if (previous == nullptr) {
         throw std::out_of_range("Cannot decrement begin");
       }
       node_ = previous;
@@ -65,12 +73,13 @@ class DLinkedList {
     }
     Iterator operator--(int) {
       Iterator old = *this;
-      --*this;
+      --(*this);
       return old;
     }
     Iterator& operator-=(std::size_t count) {
-      while (count--) {
-        --*this;
+      while (count > 0) {
+        --(*this);
+        count = count - 1;
       }
       return *this;
     }
@@ -92,7 +101,8 @@ class DLinkedList {
 
   DLinkedList(const DLinkedList& other) {
     DLinkedList duplicate;
-    for (const DNode<T>* node = other._head; node; node = node->next) {
+    for (const DNode<T>* node = other._head; node != nullptr;
+         node = node->next) {
       duplicate.push_back(node->data);
     }
     swap(duplicate);
@@ -133,10 +143,10 @@ class DLinkedList {
 
   void push_front(const T& value) {
     _head = new DNode<T>{value, _head, nullptr};
-    if (_head->next) {
+    if (_head->next != nullptr) {
       _head->next->prev = _head;
     }
-    if (!_tail) {
+    if (_tail == nullptr) {
       _tail = _head;
     }
     ++_size;
@@ -144,7 +154,7 @@ class DLinkedList {
 
   void push_back(const T& value) {
     DNode<T>* node = new DNode<T>{value, nullptr, _tail};
-    if (_tail) {
+    if (_tail != nullptr) {
       _tail->next = node;
     } else {
       _head = node;
@@ -157,12 +167,12 @@ class DLinkedList {
     check_not_empty();
     DNode<T>* old_head = _head;
     _head = _head->next;
-    if (_head) {
+    if (_head != nullptr) {
       _head->prev = nullptr;
     }
     delete old_head;
     --_size;
-    if (!_head) {
+    if (_head == nullptr) {
       _tail = nullptr;
     }
   }
@@ -171,7 +181,7 @@ class DLinkedList {
     check_not_empty();
     DNode<T>* old_tail = _tail;
     _tail = _tail->prev;
-    if (_tail) {
+    if (_tail != nullptr) {
       _tail->next = nullptr;
     } else {
       _head = nullptr;
@@ -181,7 +191,7 @@ class DLinkedList {
   }
 
   void clear() noexcept {
-    while (_head) {
+    while (_head != nullptr) {
       DNode<T>* old_head = _head;
       _head = _head->next;
       delete old_head;
