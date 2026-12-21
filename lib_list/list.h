@@ -20,7 +20,8 @@ class List {
 
   List(const List& other) {
     List duplicate;
-    for (const TNode<T>* node = other._head; node; node = node->next) {
+    for (const TNode<T>* node = other._head; node != nullptr;
+         node = node->next) {
       duplicate.push_back(node->data);
     }
     swap(duplicate);
@@ -61,7 +62,7 @@ class List {
 
   void push_front(const T& value) {
     _head = new TNode<T>{value, _head};
-    if (!_tail) {
+    if (_tail == nullptr) {
       _tail = _head;
     }
     ++_size;
@@ -69,7 +70,7 @@ class List {
 
   void push_back(const T& value) {
     TNode<T>* node = new TNode<T>{value, nullptr};
-    if (_tail) {
+    if (_tail != nullptr) {
       _tail->next = node;
     } else {
       _head = node;
@@ -84,13 +85,13 @@ class List {
     _head = _head->next;
     delete old_head;
     --_size;
-    if (!_head) {
+    if (_head == nullptr) {
       _tail = nullptr;
     }
   }
 
   void clear() noexcept {
-    while (_head) {
+    while (_head != nullptr) {
       TNode<T>* old_head = _head;
       _head = _head->next;
       delete old_head;
