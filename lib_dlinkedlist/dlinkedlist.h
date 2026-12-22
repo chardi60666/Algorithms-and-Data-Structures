@@ -132,9 +132,10 @@ class DLinkedList {
   }
 
   void push_front(const T& value) {
-    _head = new DNode<T>{value, _head, nullptr};
-    if (_head->next) {
-      _head->next->prev = _head;
+    DNode<T>* old_head = _head;
+    _head = new DNode<T>{value, old_head, nullptr};
+    if (old_head != nullptr) {
+      old_head->prev = _head;
     }
     if (!_tail) {
       _tail = _head;
@@ -143,9 +144,10 @@ class DLinkedList {
   }
 
   void push_back(const T& value) {
-    DNode<T>* node = new DNode<T>{value, nullptr, _tail};
-    if (_tail) {
-      _tail->next = node;
+    DNode<T>* old_tail = _tail;
+    DNode<T>* node = new DNode<T>{value, nullptr, old_tail};
+    if (old_tail != nullptr) {
+      old_tail->next = node;
     } else {
       _head = node;
     }
