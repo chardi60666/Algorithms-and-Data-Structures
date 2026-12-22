@@ -31,6 +31,7 @@ class DLinkedList {
       return node_ == other.node_;
     }
     bool operator!=(const Iterator& other) const { return !(*this == other); }
+
     Iterator& operator++() {
       if (!node_) {
         throw std::out_of_range("Cannot increment end");
